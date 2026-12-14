@@ -10,16 +10,70 @@ body {
   padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
 }
 main { width: 100%; max-width: 480px; text-align: center; padding: 24px 0; }
-h1 { font-size: 1.6rem; }
-#status { min-height: 3em; color: #ccc; }
-video {
+h1 { font-size: 1.6rem; margin-bottom: 12px; }
+
+.badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #444;
+}
+.badge.loading { background: #8a6d00; }
+.badge.waiting { background: #2f5d8a; }
+.badge.detected { background: #1f7a3d; }
+.badge.error { background: #a32035; }
+
+#message { min-height: 3em; color: #ccc; }
+#hand { font-size: 1.1rem; font-weight: 600; margin: 12px 0 4px; }
+#gesture { font-size: 0.85rem; color: #aaa; margin: 0 0 12px; min-height: 1.4em; }
+
+.stage {
+  position: relative;
   width: 100%;
   border-radius: 16px;
+  overflow: hidden;
   background: #000;
+  min-height: 200px;
+}
+.stage video {
+  display: block;
+  width: 100%;
+  height: auto;
   transform: scaleX(-1);
 }
-button {
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #2a1a20;
+  border: 1px solid transparent;
+  transition: max-height 0.6s ease, opacity 0.6s ease, margin-top 0.6s ease, padding 0.6s ease;
+}
+.panel.show {
+  max-height: 800px;
+  opacity: 1;
   margin-top: 16px;
+  padding: 16px;
+  border-color: #e63950;
+}
+.panel h2 { margin: 0 0 8px; font-size: 1.3rem; color: #ff6b81; }
+.panel p { margin: 0; color: #eee; line-height: 1.5; }
+
+button {
+  margin: 8px 4px 0;
   padding: 14px 24px;
   font-size: 1rem;
   border: 0;
@@ -28,3 +82,4 @@ button {
   color: #fff;
 }
 button[hidden] { display: none; }
+.note { margin-top: 20px; font-size: 0.8rem; color: #888; }
