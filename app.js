@@ -19,7 +19,7 @@ const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmark
 const SWAP_HANDEDNESS = true;
 
 // Chữ hiện khi giơ 2 ngón (chữ V)
-const WRITE_TEXT = "vinh chất vl !";
+const WRITE_TEXT = "vinh chất vl mấy con gà thì biết cái gì!";
 
 // Các ngưỡng nhận diện cử chỉ (chỉnh ở đây nếu nhận diện chưa chuẩn)
 const GESTURE = {
